@@ -1,0 +1,27 @@
+{% extends 'excursions/base.html' %}
+
+{% block title %}{{ excursion.title }} - Экскурсионное агентство{% endblock %}
+
+{% block content %}
+<div class="tour-item">
+    {% if excursion.image %}
+        <img src="{{ excursion.image.url }}" alt="{{ excursion.title }}">
+    {% endif %}
+    <div class="tour-content">
+        <h2>{{ excursion.title }}</h2>
+        <p><strong>Продолжительность:</strong> {{ excursion.duration_hours }} ч.</p>
+        <p><strong>Максимум участников:</strong> {{ excursion.max_participants }} чел.</p>
+        <p class="tour-price">{{ excursion.price_per_person }} руб. с человека</p>
+        
+        <div class="mt-2">
+            <h3>Описание</h3>
+            <p>{{ excursion.description|linebreaks }}</p>
+        </div>
+
+        <div class="mt-2">
+            <a href="{% url 'excursions:booking_create' excursion.pk %}" class="btn">Забронировать</a>
+            <a href="{% url 'excursions:index' %}" class="btn btn-secondary">Вернуться к списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

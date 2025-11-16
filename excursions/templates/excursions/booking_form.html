@@ -1,0 +1,95 @@
+{% extends 'excursions/base.html' %}
+
+{% block title %}Бронирование экскурсии - Экскурсионное агентство{% endblock %}
+
+{% block content %}
+<h2>Бронирование экскурсии</h2>
+
+<div class="tour-item">
+    <div class="tour-content">
+        <h3>{{ excursion.title }}</h3>
+        <p><strong>Продолжительность:</strong> {{ excursion.duration_hours }} ч.</p>
+        <p><strong>Цена:</strong> {{ excursion.price_per_person }} руб. с человека</p>
+        <p><strong>Максимум участников:</strong> {{ excursion.max_participants }} чел.</p>
+    </div>
+</div>
+
+<div class="mt-2">
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <div class="alert alert-error">
+                    {{ form.name.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}:</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="alert alert-error">
+                    {{ form.email.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}:</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}
+                <div class="alert alert-error">
+                    {{ form.phone.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.participants_count.id_for_label }}">{{ form.participants_count.label }}:</label>
+            {{ form.participants_count }}
+            {% if form.participants_count.errors %}
+                <div class="alert alert-error">
+                    {{ form.participants_count.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.booking_date.id_for_label }}">{{ form.booking_date.label }}:</label>
+            {{ form.booking_date }}
+            {% if form.booking_date.errors %}
+                <div class="alert alert-error">
+                    {{ form.booking_date.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.special_requests.id_for_label }}">{{ form.special_requests.label }}:</label>
+            {{ form.special_requests }}
+            {% if form.special_requests.errors %}
+                <div class="alert alert-error">
+                    {{ form.special_requests.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn">Отправить заявку</button>
+            <a href="{% url 'excursions:excursion_detail' excursion.pk %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

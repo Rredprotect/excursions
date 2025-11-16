@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Экскурсионное агентство{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="{% url 'excursions:index' %}" style="color: white; text-decoration: none;">Экскурсионное агентство</a></h1>
+            <nav>
+                <a href="{% url 'excursions:index' %}">Главная</a>
+                <a href="{% url 'excursions:about' %}">О нас</a>
+                <a href="{% url 'excursions:contact' %}">Контакты</a>
+                {% if user.is_staff %}
+                    <a href="/admin/">Админка</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; {% now "Y" %} Экскурсионное агентство. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
